@@ -5,12 +5,10 @@
 var findCenter = function(edges) {
     let myMap=new Map();
     for(let [u,v] of edges){
-        if(!myMap.has(u)) myMap.set(u,[]);
-        if(!myMap.has(v)) myMap.set(v,[]);
-        myMap.get(u).push(v);
-        myMap.get(v).push(u);
+        myMap.set(u, (myMap.get(u) || 0) +1);
+        myMap.set(v, (myMap.get(v) || 0) +1);
     }
     for(let [key, values] of myMap)
-        if(values.length===edges.length) return key;
+        if(values===edges.length) return key;
     return -1;
 };
