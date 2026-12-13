@@ -3,9 +3,9 @@
  * @return {string}
  */
 var replaceDigits = function(s) {
-    let result="";
+    let res="";
     for(let i=0;i<s.length;i++)
-        if (s[i]>='a' && s[i]<='z') result+=s[i];
-        else result+=String.fromCharCode(s.charCodeAt(i-1)+Number(s[i]));
-    return result;
+        if(s[i]>='a'&&s[i]<='z') res+=s[i];
+        else res+=String.fromCharCode(s[i-1].charCodeAt(0)+Number(s[i]))
+    return res;
 };
