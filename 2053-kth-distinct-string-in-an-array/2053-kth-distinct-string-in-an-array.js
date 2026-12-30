@@ -4,17 +4,12 @@
  * @return {string}
  */
 var kthDistinct = function(arr, k) {
-    let n=arr.length, distinct=new Set(), duplicate=new Set();
+    let myMap=new Map(), n=arr.length;
     for(let i=0;i<n;i++)
-        if(duplicate.has(arr[i])) continue;
-        else if(distinct.has(arr[i])){
-            duplicate.add(arr[i]);
-            distinct.delete(arr[i]);
-        }
-        else distinct.add(arr[i]);
-    for(let item of distinct){
-        k--;
-        if(k===0) return item;
+        myMap.set(arr[i], (myMap.get(arr[i])||0) +1)
+    for(let i=0;i<n;i++){
+        if(myMap.get(arr[i])===1) k--;
+        if (k===0) return arr[i];
     }
     return "";
 };
