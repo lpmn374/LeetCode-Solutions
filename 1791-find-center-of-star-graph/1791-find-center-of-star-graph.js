@@ -3,13 +3,12 @@
  * @return {number}
  */
 var findCenter = function(edges) {
-    let myMap=new Map(), n=edges.length;
-    for(let i=0;i<n;i++){
+    let n=edges.length, key, key1=edges[0][0], key2=edges[0][1];
+    for(let i=1;i<n;i++){
         let u=edges[i][0], v=edges[i][1];
-        myMap.set(u, (myMap.get(u)||0)+1);
-        myMap.set(v, (myMap.get(v)||0)+1);
+        if(u===key1 || v===key1) key=key1;
+        else if(u===key2 || v===key2) key=key2;
+        else return -1;
     }
-    for(let [key, value] of myMap)
-        if(value===n) return key;
-    return -1;
+    return key;
 };
