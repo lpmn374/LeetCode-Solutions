@@ -21,20 +21,19 @@ var solution = function(isBadVersion) {
         let first=1, last=n;
         if(isBadVersion(first)) return first;
         if(!isBadVersion(last-1)) return last;
-        let updated=null; 
         while(first<last){
             let mid=first+Math.floor((last-first)/2);
             if(isBadVersion(mid)){
                 last=mid;
-                updated=1;
+                if(!isBadVersion(last-1)) return last;
             } 
             else{
                 first=mid+1;
-                updated=-1;
+                if(isBadVersion(first)) return first;
             }
-            if (updated===1 && !isBadVersion(last-1)) return last;
-            if (updated===-1 && isBadVersion(first)) return first;
         }
         return first;
-    };
+    }
 };
+
+
